@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crms-backend
+  labels:
+    app: crms-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crms-backend
+  template:
+    metadata:
+      labels:
+        app: crms-backend
+    spec:
+      containers:
+        - name: crms-backend
+          image: your-dockerhub-username/crms-backend:latest
+          ports:
+            - containerPort: 8080
